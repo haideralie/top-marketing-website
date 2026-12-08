@@ -165,6 +165,31 @@ for (const p of D.projects) {
   urls.push({ loc: url, priority: "0.8" });
 }
 
+// ---------- landing page: installments in Lahore ----------
+{
+  const url = `${SITE}/plots-on-installments-lahore/`;
+  const title = `Plots & Houses on Installments in Lahore ${year} – Prices & Payment Plans | ${BRAND}`;
+  const description = `Compare plots, villas and houses for sale in Lahore on installments: Lahore Smart City, Etihad Town, Lake City, Soul City and more. Latest ${year} prices, down payments and payment plans.`;
+  const faqs = [
+    ["Which societies offer plots on installments in Lahore?", `${D.projects.filter(p => p.city === "Lahore").map(p => p.name).join(", ")} currently offer plots, villas or houses with easy payment plans. Top Real Estate & Marketing can share the latest plan for each.`],
+    ["How much down payment is needed for a plot on installments in Lahore?", "Most societies ask for about 20% down payment at booking, with the rest paid in monthly, quarterly or semi-annual installments over 1.5 to 3 years."],
+    ["What is the cheapest 5 Marla plot on installments in Lahore?", "Pre-launch projects usually have the lowest prices. Check the comparison table above or message us on WhatsApp for the latest rates."],
+    ["Can you help me book a plot on installments?", "Yes. Our team helps you choose the right society and plot, arranges a free site visit and guides you through booking and documentation."],
+  ];
+  const intro = `Looking for plots, villas or houses for sale in Lahore on installments? Below you can compare the latest prices and payment plans of the societies we deal in, from pre-launch plots with small monthly installments to ready villas on quarterly plans.\n\nTop Real Estate & Marketing, DHA Phase 8 Lahore, helps you choose the right option for your budget and handles booking from start to finish.`;
+  const extraSchema = [
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: "Plots on Installments in Lahore", item: url } ] },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
+  const dir = path.join(OUT, "plots-on-installments-lahore");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), pageShell({ url, title, description, extraSchema,
+    main: R.installmentsPageBody(D, { h1: "Plots & Houses for Sale in Lahore on Installments", intro, cityFilter: "Lahore", faqs }) }));
+  urls.push({ loc: url, priority: "0.9" });
+}
+
 // ---------- 404 ----------
 fs.writeFileSync(path.join(OUT, "404.html"), pageShell({
   url: SITE + "/404", title: `Page not found | ${BRAND}`, description: "This page could not be found.", extraSchema: [],

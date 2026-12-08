@@ -377,3 +377,4 @@ html, body { overflow-x: hidden; }
 .plan-table td { padding: 10px 12px; border-top: 1px solid var(--line); white-space: nowrap; }
 .plan-table tbody tr:nth-child(even) td { background: var(--light); }
 .gallery a { display: block; }
+.plan-table.compare { min-width: 640px; } .plan-table.compare td { white-space: normal; } .plan-table.compare td:last-child { white-space: nowrap; }

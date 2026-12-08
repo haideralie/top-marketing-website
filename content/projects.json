@@ -27,7 +27,9 @@
       "gallery": [
         "/images/uploads/lahore-capital-smart-city-residential-villas-payment-plan.jpg"
       ],
-      "seo_description": "Lahore Smart City villas payment plan 2026: 5 Marla from PKR 1.85 Crore, 20% down payment, 8 quarterly installments, possession on 50% payment. Book with Top Real Estate & Marketing."
+      "seo_description": "Lahore Smart City villas payment plan 2026: 5 Marla from PKR 1.85 Crore, 20% down payment, 8 quarterly installments, possession on 50% payment. Book with Top Real Estate & Marketing.",
+      "offer_type": "5 Marla, 10 Marla & 1 Kanal Villas",
+      "plan_summary": "20% down + 8 quarterly installments (2 years); possession on 50%"
     },
     {
       "name": "Soul City",
@@ -56,7 +58,43 @@
       "gallery": [
         "/images/uploads/soul-city-lahore-pre-launch-payment-plan.jpg"
       ],
-      "seo_description": "Soul City Lahore pre-launch payment plan 2026: 5 Marla plots for PKR 56 Lac, 20% down payment, 25 monthly installments over 2.5 years. Book with Top Real Estate & Marketing."
+      "seo_description": "Soul City Lahore pre-launch payment plan 2026: 5 Marla plots for PKR 56 Lac, 20% down payment, 25 monthly installments over 2.5 years. Book with Top Real Estate & Marketing.",
+      "offer_type": "5 Marla, 10 Marla & 1 Kanal Plots",
+      "plan_summary": "20% down + 25 monthly + 5 semi-annual (2.5 years)"
+    },
+    {
+      "name": "Etihad Town",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/etihad-town.png",
+      "logoBg": "light",
+      "price": "PKR 59 Lac",
+      "tag": "Pre-Launch – Phase 4",
+      "keywords": [],
+      "show": true,
+      "offer_type": "5 Marla – 2 Kanal Plots (Phase 4)",
+      "plan_summary": "20% down + 30 monthly installments (3 years)",
+      "description": "Etihad Town Phase 4 Lahore is offering residential plots at pre-launch prices on a 3-year payment plan. Plots are available in 5 Marla, 10 Marla, 20 Marla (1 Kanal) and 40 Marla (2 Kanal) sizes, starting from PKR 59 Lac for a 5 Marla plot.\n\nBook with 20% down payment, then pay a 10% ballot payment, 4 balloon payments, 30 easy monthly installments and 20% on possession. Top Real Estate & Marketing helps you book at pre-launch rates and guides you through every step.",
+      "features": [
+        "Pre-launch prices – Phase 4",
+        "3-year payment plan",
+        "20% down payment",
+        "30 monthly installments (1% each)",
+        "First installment due 30 days after booking"
+      ],
+      "plot_sizes": [
+        "5 Marla",
+        "10 Marla",
+        "1 Kanal (20 Marla)",
+        "2 Kanal (40 Marla)"
+      ],
+      "payment_plan": "## Etihad Town Phase 4 – Pre-Launch Residential Plots (3 Years)\n\n| Plot Size | Total Price (PKR) | Down Payment 20% (PKR) | Ballot Payment 10% (PKR) | 4 Balloon Payments 5% (PKR each) | 30 Monthly Installments 1% (PKR each) | Possession 20% (PKR) |\n|---|---|---|---|---|---|---|\n| 5 Marla | 5,900,000 | 1,180,000 | 590,000 | 295,000 | 59,000 | 1,180,000 |\n| 10 Marla | 10,500,000 | 2,100,000 | 1,050,000 | 525,000 | 105,000 | 2,100,000 |\n| 20 Marla (1 Kanal) | 19,500,000 | 3,900,000 | 1,950,000 | 975,000 | 195,000 | 3,900,000 |\n| 40 Marla (2 Kanal) | 37,000,000 | 7,400,000 | 3,700,000 | 1,850,000 | 370,000 | 7,400,000 |\n\n## Terms & Conditions\n- Price includes the cost of land only; development charges are separate\n- First installment is due 30 days after the booking payment\n- 10% premium on corner plots, 10% on park-facing plots, 15% on plots with both\n- Prices are subject to change without prior notice",
+      "gallery": [
+        "/images/uploads/etihad-town-phase-4-pre-launch-payment-plan.jpg"
+      ],
+      "map_query": "Etihad Town, Lahore",
+      "seo_title": "Etihad Town Phase 4 Lahore Payment Plan 2026 – Pre-Launch Prices | Top Real Estate & Marketing",
+      "seo_description": "Etihad Town Phase 4 Lahore pre-launch payment plan 2026: 5 Marla plots for PKR 59 Lac, 20% down payment and 30 monthly installments of PKR 59,000. Book with Top Real Estate & Marketing."
     },
     {
       "name": "DHA Lahore",
@@ -75,10 +113,28 @@
       "location": "Lahore",
       "logo": "/images/projects/lake-city.png",
       "logoBg": "light",
-      "price": "",
-      "tag": "",
+      "price": "PKR 3.3 Crore",
+      "tag": "5 Marla Villas",
       "keywords": [],
-      "show": true
+      "show": true,
+      "offer_type": "5 Marla Villas (M7-C Ext)",
+      "plan_summary": "20% down + 6 quarterly installments (1.5 years)",
+      "description": "Lake City Lahore is offering 5 Marla villas in M7-C Extension on an easy quarterly installment plan. The total price is PKR 3.3 Crore, with 20% down payment and the balance paid in 6 equal quarterly installments of PKR 44 Lac.\n\nTop Real Estate & Marketing helps you book your Lake City villa, arranges a site visit and handles booking and documentation from start to finish.",
+      "features": [
+        "5 Marla villas in M7-C Extension",
+        "20% down payment",
+        "6 quarterly installments (1.5 years)",
+        "Total price PKR 3.3 Crore"
+      ],
+      "plot_sizes": [
+        "5 Marla Villa"
+      ],
+      "payment_plan": "## 5 Marla Villas – M7-C Ext Payment Plan\n\n| Payment | Amount (PKR) |\n|---|---|\n| Down payment 20% | 6,600,000 |\n| 1st Quarter | 4,400,000 |\n| 2nd Quarter | 4,400,000 |\n| 3rd Quarter | 4,400,000 |\n| 4th Quarter | 4,400,000 |\n| 5th Quarter | 4,400,000 |\n| 6th Quarter | 4,400,000 |\n| **Total Price** | **33,000,000** |\n\nPrices are subject to change. Contact us for the latest availability.",
+      "gallery": [
+        "/images/uploads/lake-city-5-marla-villas-m7c-ext-payment-plan.jpg"
+      ],
+      "seo_title": "Lake City Lahore Villas Payment Plan 2026 – 5 Marla M7-C Ext | Top Real Estate & Marketing",
+      "seo_description": "Lake City Lahore 5 Marla villas (M7-C Ext) payment plan 2026: PKR 3.3 Crore, 20% down payment and 6 quarterly installments of PKR 44 Lac. Book with Top Real Estate & Marketing."
     },
     {
       "name": "SA Gardens",
@@ -119,7 +175,9 @@
         "/images/uploads/lahore-capital-smart-city-residential-villas-payment-plan.jpg",
         "/images/uploads/capital-smart-city-smart-villas-payment-plan.jpg"
       ],
-      "seo_description": "Capital Smart City villas payment plan 2026: residential villas from PKR 1.85 Crore and Smart Villas from PKR 2.05 Crore, 20% down payment, 2-year quarterly installments."
+      "seo_description": "Capital Smart City villas payment plan 2026: residential villas from PKR 1.85 Crore and Smart Villas from PKR 2.05 Crore, 20% down payment, 2-year quarterly installments.",
+      "offer_type": "5 Marla, 10 Marla & 1 Kanal Villas",
+      "plan_summary": "20% down + 8 quarterly installments (2 years)"
     },
     {
       "name": "DHA Gandhara",
@@ -145,7 +203,9 @@
       "gallery": [
         "/images/uploads/dha-gandhara-phase-9-1-kanal-plots-price.jpg"
       ],
-      "seo_description": "DHA Gandhara Phase 9 1 Kanal plots: PKR 74.5 Lac on full cash payment (launching rate PKR 1.55 Crore). Latest prices and booking with Top Real Estate & Marketing."
+      "seo_description": "DHA Gandhara Phase 9 1 Kanal plots: PKR 74.5 Lac on full cash payment (launching rate PKR 1.55 Crore). Latest prices and booking with Top Real Estate & Marketing.",
+      "offer_type": "1 Kanal Plots",
+      "plan_summary": "Full cash PKR 74.5 Lac"
     }
   ]
 }

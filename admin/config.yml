@@ -54,6 +54,8 @@ collections:
               - { name: description, label: "Project page: About text", widget: text, required: false, hint: "A few paragraphs about the project (location, developer, amenities). Leave a blank line between paragraphs. Leave empty to use a standard text." }
               - { name: features, label: "Project page: Key features", widget: list, required: false, field: { name: feature, label: Feature, widget: string }, hint: 'e.g. "Gated community", "Near Ring Road", "Mosque, park and school"' }
               - { name: plot_sizes, label: "Project page: Plot sizes", widget: list, required: false, field: { name: size, label: Size, widget: string }, hint: 'e.g. "5 Marla", "10 Marla", "1 Kanal"' }
+              - { name: offer_type, label: "What is offered (short)", widget: string, required: false, hint: "e.g. 5 Marla Villas, or 5 Marla - 2 Kanal Plots. Shown on the installments page." }
+              - { name: plan_summary, label: "Payment plan in one line", widget: string, required: false, hint: "e.g. 20% down, 3 years monthly. Shown on the installments page." }
               - { name: payment_plan, label: "Project page: Payment plan", widget: text, required: false, hint: "Tips: a line starting with ## is a heading. Lines starting with - make a list. Lines like | Size | Price | make a table (first line = headings)." }
               - { name: gallery, label: "Project page: Photos", widget: list, required: false, field: { name: image, label: Photo, widget: image } }
               - { name: map_query, label: "Project page: Map search", widget: string, required: false, hint: 'What to show on Google Maps, e.g. "Lahore Smart City, Lahore". Leave empty to use the name and location.' }

@@ -202,24 +202,7 @@
         <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
       </article>
 
-      <aside class="pp-side">
-        <form class="lead-form side" id="leadForm">
-          <h3>Get ${esc(p.name)} Details</h3>
-          <p class="form-note">Our consultant will reply on WhatsApp.</p>
-          <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
-          <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
-          <div class="field"><label for="f-project">Project</label><select id="f-project" name="project">${projectOptions(D, p.name)}</select></div>
-          <div class="field"><label for="f-interest">I'm interested in</label>
-            <select id="f-interest" name="interest">
-              <option>Price and payment plan</option>
-              <option>Information about the project</option>
-              <option>A property consultant to contact me</option>
-              <option>Selling my plot / file</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-red btn-wide">SUBMIT NOW</button>
-        </form>
-      </aside>
+      ${sideForm(D, `Get ${p.name} Details`, p.name)}
     </div>
   </section>
 
@@ -232,8 +215,78 @@
   </section>` : ""}`;
   }
 
+
+  function sideForm(D, title, selected) {
+    return `
+      <aside class="pp-side">
+        <form class="lead-form side" id="leadForm">
+          <h3>${esc(title)}</h3>
+          <p class="form-note">Our consultant will reply on WhatsApp.</p>
+          <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+          <div class="field"><label for="f-project">Project</label><select id="f-project" name="project">${projectOptions(D, selected)}</select></div>
+          <div class="field"><label for="f-interest">I'm interested in</label>
+            <select id="f-interest" name="interest">
+              <option>Price and payment plan</option>
+              <option>Information about the project</option>
+              <option>A property consultant to contact me</option>
+              <option>Selling my plot / file</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-red btn-wide">SUBMIT NOW</button>
+        </form>
+      </aside>`;
+  }
+
+  // Landing page: "plots / houses on installments in Lahore"
+  function installmentsPageBody(D, { h1, intro, cityFilter, faqs }) {
+    const list = D.projects.filter(p => !cityFilter || p.city === cityFilter);
+    const rows = list.map(p => `<tr><td><a href="${projectUrl(p)}"><strong>${esc(p.name)}</strong></a></td><td>${esc(p.offer_type || (p.plot_sizes || []).join(", ") || "Plots")}</td>` +
+      `<td>${p.price ? esc(p.price) : "Ask for price"}</td><td>${esc(p.plan_summary || "Contact us")}</td><td><a href="${projectUrl(p)}">View plan ›</a></td></tr>`).join("");
+    return `
+  <section class="pp-hero">
+    <div class="container pp-hero-inner">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>›</span> <span>${esc(h1)}</span></nav>
+      <div class="pp-head"><div>
+        <span class="tag">Updated ${new Date().getFullYear()}</span>
+        <h1>${esc(h1)}</h1>
+        <p class="pp-loc">Latest prices &amp; payment plans from ${list.length} societies</p>
+        <div class="hero-btns">
+          <a href="${esc(D.wa("Assalam o Alaikum, I am looking for a plot / house on installments in Lahore. Please share the options."))}" target="_blank" rel="noopener" class="btn btn-red">Get Options on WhatsApp</a>
+          <a href="tel:${esc(D.callIntl)}" class="btn btn-white">Call Now</a>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container pp-grid">
+      <article class="pp-main">
+        <h3 class="label left">Compare</h3>
+        <h2>${esc(h1)}</h2>
+        <div class="pp-text">${paragraphs(intro)}</div>
+        <h2 class="pp-sub">Price &amp; Payment Plan Comparison</h2>
+        <div class="table-wrap"><table class="plan-table compare"><thead><tr><th>Society</th><th>Available</th><th>Starting From</th><th>Payment Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="pp-text"><small>Prices are as shared by the developers and are subject to change. Contact us for the latest rates.</small></p>
+        <h2 class="pp-sub">How to Book with Top Real Estate &amp; Marketing</h2>
+        <ul class="about-list dark"><li>Tell us your budget and preferred plot size</li><li>We share the latest payment plans and available plots</li><li>Free site visit with our consultant</li><li>Booking, documentation and installment guidance</li></ul>
+        <h2 class="pp-sub">Frequently Asked Questions</h2>
+        <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+      </article>
+${sideForm(D, "Find a Plot on Installments", "")}
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-head"><h3 class="label">Societies</h3><h2>Societies Offering Installment Plans</h2></div>
+      <div class="project-grid">${projectCards({ ...D, projects: list })}</div>
+    </div>
+  </section>`;
+  }
+
   const api = { esc, slugify, digits, ICONS, prepare, projectUrl, projectCards, logoStrip, cityGroups, footerProjects,
-    projectOptions, ticker, stats, team, heroSlides, paragraphs, defaultDescription, projectFaqs, projectPageBody };
+    projectOptions, ticker, stats, team, heroSlides, paragraphs, defaultDescription, projectFaqs, projectPageBody, sideForm, installmentsPageBody };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TMRender = api;
 })(typeof window !== "undefined" ? window : this);
