@@ -50,6 +50,15 @@ collections:
               - { name: tag, label: Red badge (optional), widget: string, required: false, hint: 'e.g. "Booking Open", "New Launch", "Possession"' }
               - { name: keywords, label: Keywords (optional), widget: list, required: false, field: { name: keyword, label: Keyword, widget: string }, hint: 'e.g. Plots, Files, Installments' }
               - { name: show, label: Show on website, widget: boolean, default: true }
+              # ---- Project page (topmarketingpk.com/projects/<name>/) ----
+              - { name: description, label: "Project page: About text", widget: text, required: false, hint: "A few paragraphs about the project (location, developer, amenities). Leave a blank line between paragraphs. Leave empty to use a standard text." }
+              - { name: features, label: "Project page: Key features", widget: list, required: false, field: { name: feature, label: Feature, widget: string }, hint: 'e.g. "Gated community", "Near Ring Road", "Mosque, park and school"' }
+              - { name: plot_sizes, label: "Project page: Plot sizes", widget: list, required: false, field: { name: size, label: Size, widget: string }, hint: 'e.g. "5 Marla", "10 Marla", "1 Kanal"' }
+              - { name: payment_plan, label: "Project page: Payment plan", widget: text, required: false, hint: "Down payment, installments, possession, etc." }
+              - { name: gallery, label: "Project page: Photos", widget: list, required: false, field: { name: image, label: Photo, widget: image } }
+              - { name: map_query, label: "Project page: Map search", widget: string, required: false, hint: 'What to show on Google Maps, e.g. "Lahore Smart City, Lahore". Leave empty to use the name and location.' }
+              - { name: seo_title, label: "Google title (optional)", widget: string, required: false, hint: "Leave empty for: <Name> Payment Plan & Prices <Year> | Top Real Estate & Marketing" }
+              - { name: seo_description, label: "Google description (optional)", widget: text, required: false, hint: "1-2 sentences shown under the title in Google results. Leave empty for an automatic one." }
 
   # ---------------------------------------------------------------
   - name: settings
@@ -71,6 +80,14 @@ collections:
               - { name: address, label: Office address, widget: text }
               - { name: facebook, label: Facebook page link, widget: string, required: false }
               - { name: youtube, label: YouTube channel link, widget: string, required: false }
+          - name: seo
+            label: Google search listing (homepage)
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: title, label: Title, widget: string, required: false, hint: "Leave empty for: Top Real Estate & Marketing | Real Estate Marketing Company in Lahore" }
+              - { name: description, label: Description, widget: text, required: false, hint: "Leave empty for an automatic description that lists your projects." }
           - name: hero
             label: Top banner
             widget: object

@@ -15,6 +15,14 @@ GitHub → Settings → Developer settings → Personal access tokens → **Fine
 - Permissions → Repository permissions → **Contents: Read and write**
 - Copy the token and keep it private (treat it like a password).
 
+## Project pages & SEO
+Every project gets its own page at `topmarketingpk.com/projects/<name>/` (e.g. `/projects/lahore-smart-city/`).
+In /admin → Projects, each project has optional "Project page" fields (about text, features, plot sizes,
+payment plan, photos). Filling these in helps the page rank on Google.
+
+On every publish Netlify runs `node build.js`, which writes all content into the HTML (so Google can read it)
+and creates `sitemap.xml` and `robots.txt`. The finished site is in `dist/` (not stored in GitHub).
+
 ## Files
 | Path | What it is |
 |---|---|
@@ -22,7 +30,8 @@ GitHub → Settings → Developer settings → Personal access tokens → **Fine
 | `content/settings.json` | Contact details, banner, numbers, team, ticker (edited from /admin) |
 | `images/` | Logo, favicon, project logos; uploads from /admin go to `images/uploads` |
 | `admin/` | The editing panel (Sveltia CMS) and its settings (`config.yml`) |
-| `index.html`, `style.css`, `script.js` | Page layout, design and code |
+| `index.html`, `style.css`, `script.js`, `render.js` | Page layout, design and code |
+| `build.js`, `netlify.toml` | Publish step that builds the finished site into `dist/` |
 
 Brand colours are at the top of `style.css`.
 

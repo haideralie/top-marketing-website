@@ -1,0 +1,216 @@
+// =====================================================================
+//  TOP MARKETING - shared HTML builders
+//  Used at publish time by build.js (so Google sees full HTML) and in the
+//  browser by script.js (as a fallback when previewing without a build).
+//  You don't need to edit this file.
+// =====================================================================
+(function (root) {
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+  const digits = s => String(s || "").replace(/\D/g, "");
+
+  const ICONS = {
+    building: '<path d="M3 21V3h12v6h6v12h-8v-4h-2v4zm3-15v2h2V6zm4 0v2h2V6zM6 10v2h2v-2zm4 0v2h2v-2zm6 2v2h2v-2zm0 4v2h2v-2zM6 14v2h2v-2zm4 0v2h2v-2z"/>',
+    home: '<path d="M3 21V9l9-6 9 6v12h-6v-7H9v7H3z"/>',
+    users: '<path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm8 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm-8 0c-.3 0-.7 0-1.1.1A4.6 4.6 0 0 1 9 17v3H1v-3c0-2.2 4.3-4 7-4z"/>',
+    map: '<path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/>',
+    chart: '<path d="M3 17l6-6 4 4 8-8v6h2V3h-10v2h6l-6 6-4-4-8 8z"/>',
+  };
+
+  // Normalise raw content files into one data object
+  function prepare(S, P) {
+    S = S || {}; P = P || {};
+    const C = S.contact || {};
+    const whatsapp = digits(C.whatsapp);
+    const callIntl = C.phone_international ? "+" + digits(C.phone_international) : "+" + whatsapp;
+    const projects = (P.projects || []).filter(p => p && p.show !== false && p.name).map(p => ({
+      ...p,
+      slug: slugify(p.slug || p.name),
+      city: p.city || "Other",
+      keywords: p.keywords || [], features: p.features || [], plot_sizes: p.plot_sizes || [],
+      gallery: (p.gallery || []).map(g => (typeof g === "string" ? g : g && g.image)).filter(Boolean),
+    }));
+    return {
+      S, C, projects, whatsapp, callIntl,
+      heroImages: ((S.hero && S.hero.images) || []).map(x => (typeof x === "string" ? x : x && x.image)).filter(Boolean),
+      wa: text => `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`,
+    };
+  }
+
+  const projectUrl = p => `/projects/${p.slug}/`;
+
+  function priceLine(p) {
+    return p.price
+      ? `Starting From <strong>${esc(p.price)}</strong> only`
+      : `<span class="ask">Latest prices &amp; payment plans</span>`;
+  }
+
+  function projectCards(D) {
+    return D.projects.map(p => `
+      <article class="project reveal">
+        <a class="project-img ${p.logoBg === "dark" ? "dark" : ""}" href="${projectUrl(p)}" aria-label="${esc(p.name)} details">
+          ${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)} logo" loading="lazy">` : `<span class="ph">${esc(p.name)}</span>`}
+          ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+        </a>
+        <div class="project-body">
+          <h3 class="project-name"><a href="${projectUrl(p)}">${esc(p.name)}</a></h3>
+          <p class="project-loc">${esc(p.location)}</p>
+          <h6 class="project-price">${priceLine(p)}</h6>
+          ${p.keywords.length ? `<ul class="keywords">${p.keywords.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : `<div class="divider"></div>`}
+          <div class="card-links">
+            <a class="view" href="${projectUrl(p)}">View Details</a>
+            <a class="view wa-link" target="_blank" rel="noopener" href="${esc(D.wa(`Assalam o Alaikum, please share the latest price and payment plan of ${p.name}.`))}">Price &amp; Plan</a>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+
+  function logoStrip(D) {
+    const items = D.projects.filter(p => p.logo).map(p =>
+      `<a href="${projectUrl(p)}" class="logo-chip ${p.logoBg === "dark" ? "dark" : ""}" title="${esc(p.name)}"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></a>`).join("");
+    return items.repeat(4);
+  }
+
+  function cityGroups(D) {
+    const cities = {};
+    D.projects.forEach(p => (cities[p.city] = cities[p.city] || []).push(p));
+    return Object.entries(cities).map(([city, list]) => `
+      <div class="city reveal">
+        <div class="city-head"><h3>${esc(city)}</h3><span>${list.length} project${list.length > 1 ? "s" : ""}</span></div>
+        <ul>${list.map(p => `<li><a href="${projectUrl(p)}">
+          <span class="mini ${p.logoBg === "dark" ? "dark" : ""}">${p.logo ? `<img src="${esc(p.logo)}" alt="">` : ""}</span>${esc(p.name)}<b>›</b></a></li>`).join("")}</ul>
+      </div>`).join("");
+  }
+
+  const footerProjects = D => D.projects.map(p => `<a href="${projectUrl(p)}">${esc(p.name)}</a>`).join("");
+  const projectOptions = (D, selected) => `<option>Any project</option>` +
+    D.projects.map(p => `<option${p.name === selected ? " selected" : ""}>${esc(p.name)}</option>`).join("");
+
+  function ticker(D) {
+    const t = (D.S.ticker || []).map(esc);
+    const items = [...t, ...t, ...t, ...t];
+    return [...items, ...items].map(x => `<span>${x}</span>`).join("");
+  }
+
+  function stats(D) {
+    return (D.S.stats || []).map(s => `
+      <div class="stat reveal"><svg viewBox="0 0 24 24">${ICONS[s.icon] || ICONS.building}</svg>
+        <div class="num"><b data-to="${Number(s.value) || 0}">${Number(s.value) || 0}</b><span>${esc(s.suffix || "")}</span></div>
+        <div class="lbl">${esc(s.label)}</div></div>`).join("");
+  }
+
+  function team(D) {
+    return (D.S.team || []).map(m => `
+      <div class="member reveal"><div class="member-photo" ${m.image ? `style="background-image:url('${esc(m.image)}')"` : ""}>${m.image ? "" : esc(String(m.name || "").charAt(0))}</div>
+      <h3>${esc(m.name)}</h3><h6>${esc(m.role)}</h6></div>`).join("");
+  }
+
+  function heroSlides(D) {
+    const slides = D.heroImages.length ? D.heroImages : [null];
+    return {
+      slides: slides.map((src, i) => `<div class="hero-slide${src ? "" : " placeholder"}${i === 0 ? " active" : ""}"${src ? ` style="background-image:url('${esc(src)}')"` : ""}></div>`).join(""),
+      dots: slides.length > 1 ? slides.map((_, i) => `<button aria-label="Slide ${i + 1}"${i === 0 ? ' class="active"' : ""}></button>`).join("") : "",
+    };
+  }
+
+  // Simple text -> paragraphs (blank line = new paragraph)
+  const paragraphs = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+
+  // Default wording for a project page when no description has been written yet
+  function defaultDescription(p) {
+    return `Looking to buy a plot or file in ${p.name}? Top Real Estate & Marketing helps you with the latest prices, payment plans, available plot sizes and booking in ${p.name}, ${p.location}.\n\n` +
+      `Our team guides you from your first enquiry to site visit, booking and documentation, so your investment is safe and simple. Contact us for a free consultation and the latest updates on ${p.name}.`;
+  }
+
+  function projectFaqs(p) {
+    return [
+      [`How can I get the latest price and payment plan of ${p.name}?`,
+       `Message Top Real Estate & Marketing on WhatsApp or call our office, and our team will share the latest prices, payment plan and available plot sizes in ${p.name}.`],
+      [`Can I book a plot in ${p.name} through Top Real Estate & Marketing?`,
+       `Yes. Our team helps you choose the right plot, arranges a site visit and guides you through booking and documentation in ${p.name}.`],
+      [`Where is your office?`,
+       `Our head office is at 246-C, 3rd Floor, Commercial Broadway, DHA Phase 8, Lahore. Your first consultation is free.`],
+    ];
+  }
+
+  // Inner <main> content of a project page
+  function projectPageBody(D, p) {
+    const others = D.projects.filter(o => o.slug !== p.slug);
+    const waMsg = D.wa(`Assalam o Alaikum, please share the latest price and payment plan of ${p.name}.`);
+    const map = p.map_query || `${p.name}, ${p.location || p.city}`;
+    const faqs = projectFaqs(p);
+    return `
+  <section class="pp-hero">
+    <div class="container pp-hero-inner">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/#projects">Projects</a> <span>›</span> <span>${esc(p.name)}</span></nav>
+      <div class="pp-head">
+        <div class="pp-logo ${p.logoBg === "dark" ? "dark" : ""}">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)} logo">` : `<span>${esc(p.name)}</span>`}</div>
+        <div>
+          ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+          <h1>${esc(p.name)}</h1>
+          <p class="pp-loc">${esc(p.location || p.city)}</p>
+          <p class="pp-price">${priceLine(p)}</p>
+          <div class="hero-btns">
+            <a href="${esc(waMsg)}" target="_blank" rel="noopener" class="btn btn-red">Get Price &amp; Payment Plan</a>
+            <a href="tel:${esc(D.callIntl)}" class="btn btn-white">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container pp-grid">
+      <article class="pp-main">
+        <h3 class="label left">Overview</h3>
+        <h2>About ${esc(p.name)}</h2>
+        <div class="pp-text">${paragraphs(p.description || defaultDescription(p))}</div>
+
+        ${p.features.length ? `<h2 class="pp-sub">Key Features</h2><ul class="about-list dark">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+        ${p.plot_sizes.length ? `<h2 class="pp-sub">Available Plot Sizes</h2><div class="chips">${p.plot_sizes.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+        ${p.payment_plan ? `<h2 class="pp-sub">Payment Plan</h2><div class="pp-text">${paragraphs(p.payment_plan)}</div>` : ""}
+        ${p.keywords.length ? `<div class="chips">${p.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
+        ${p.gallery.length ? `<h2 class="pp-sub">Gallery</h2><div class="gallery">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.name)}" loading="lazy">`).join("")}</div>` : ""}
+
+        <h2 class="pp-sub">Location</h2>
+        <div class="map"><iframe title="${esc(p.name)} location" src="https://www.google.com/maps?q=${encodeURIComponent(map)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+
+        <h2 class="pp-sub">Frequently Asked Questions</h2>
+        <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+      </article>
+
+      <aside class="pp-side">
+        <form class="lead-form side" id="leadForm">
+          <h3>Get ${esc(p.name)} Details</h3>
+          <p class="form-note">Our consultant will reply on WhatsApp.</p>
+          <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+          <div class="field"><label for="f-project">Project</label><select id="f-project" name="project">${projectOptions(D, p.name)}</select></div>
+          <div class="field"><label for="f-interest">I'm interested in</label>
+            <select id="f-interest" name="interest">
+              <option>Price and payment plan</option>
+              <option>Information about the project</option>
+              <option>A property consultant to contact me</option>
+              <option>Selling my plot / file</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-red btn-wide">SUBMIT NOW</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  ${others.length ? `
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-head"><h3 class="label">More Projects</h3><h2>Other Societies We Deal In</h2></div>
+      <div class="project-grid">${projectCards({ ...D, projects: others })}</div>
+    </div>
+  </section>` : ""}`;
+  }
+
+  const api = { esc, slugify, digits, ICONS, prepare, projectUrl, projectCards, logoStrip, cityGroups, footerProjects,
+    projectOptions, ticker, stats, team, heroSlides, paragraphs, defaultDescription, projectFaqs, projectPageBody };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.TMRender = api;
+})(typeof window !== "undefined" ? window : this);

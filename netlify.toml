@@ -1,0 +1,9 @@
+# Netlify runs this on every publish (including saves from /admin)
+[build]
+  command = "node build.js"
+  publish = "dist"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

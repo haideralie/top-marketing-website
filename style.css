@@ -309,3 +309,62 @@ h1, h2, h3, h4 { line-height: 1.25; }
 /* Keep the WhatsApp button above the "Powered by Netlify" badge (bottom-right) */
 .wa-float { bottom: 84px; }
 @media (max-width: 640px) { .wa-float { right: 16px; bottom: 76px; } }
+
+/* ===== Project cards: two links ===== */
+.project-name a:hover { color: var(--red); }
+.card-links { margin-top: auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.card-links .view { margin-top: 0; }
+.card-links .wa-link { color: var(--red); }
+
+/* ===== Project pages ===== */
+.pp-hero { background: var(--black); color: #fff; padding: 44px 0 52px; border-bottom: 4px solid var(--red); }
+.crumbs { font-size: .85rem; color: #aaa; margin-bottom: 26px; }
+.crumbs a { color: #ddd; } .crumbs a:hover { color: #fff; text-decoration: underline; }
+.crumbs span { margin: 0 4px; }
+.pp-head { display: flex; gap: 36px; align-items: center; }
+.pp-logo { width: 240px; height: 170px; flex-shrink: 0; background: #fff; border-radius: var(--radius); display: grid; place-items: center; padding: 18px; }
+.pp-logo.dark { background: #1d1d1d; border: 1px solid #333; }
+.pp-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pp-head .tag { display: inline-block; background: var(--red); color: #fff; font-size: .75rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 8px; }
+.pp-head h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; font-weight: 600; }
+.pp-loc { color: #bbb; margin: 2px 0 8px; }
+.pp-price { color: #eee; margin-bottom: 6px; }
+.pp-price strong { color: #fff; font-size: 1.3rem; }
+.pp-price .ask { background: rgba(255,255,255,.1); color: #fff; }
+.pp-head .hero-btns { margin-top: 18px; }
+.pp-grid { display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: start; }
+.pp-main h2 { color: var(--black); text-transform: uppercase; font-weight: 500; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 14px; }
+.pp-main h2.pp-sub { font-size: 1.25rem; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--red); }
+.pp-text p { color: var(--muted); margin-bottom: 12px; }
+.about-list.dark li { color: var(--ink); }
+.about-list.dark li::before { color: var(--red); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chips span { background: var(--light); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .9rem; font-weight: 500; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.gallery img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--black); }
+.faq details[open] summary { color: var(--red); margin-bottom: 8px; }
+.faq p { color: var(--muted); }
+.pp-side { position: sticky; top: 104px; }
+.lead-form.side { grid-template-columns: 1fr; padding: 28px; max-width: none; border-top: 4px solid var(--red); }
+.lead-form.side h3 { color: var(--black); font-size: 1.2rem; text-transform: uppercase; }
+.lead-form .form-note { color: var(--muted); font-size: .88rem; margin-top: -10px; }
+.lead-form.side .btn-wide { width: 100%; padding: 14px 20px; }
+@media (max-width: 980px) {
+  .pp-grid { grid-template-columns: 1fr; }
+  .pp-side { position: static; }
+}
+@media (max-width: 640px) {
+  .pp-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .pp-logo { width: 100%; height: 150px; }
+  .card-links { gap: 10px; }
+}
+/* project page fixes */
+html, body { overflow-x: hidden; }
+.pp-logo { overflow: hidden; }
+.pp-logo img { max-height: 134px; width: auto; height: auto; }
+.pp-grid { grid-template-columns: minmax(0, 1fr) 360px; }
+.pp-head > div:last-child { min-width: 0; }
+@media (max-width: 980px) { .pp-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .pp-logo img { max-height: 114px; } .pp-head { align-items: stretch; } }
