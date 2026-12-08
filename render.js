@@ -114,7 +114,30 @@
   }
 
   // Simple text -> paragraphs (blank line = new paragraph)
-  const paragraphs = t => String(t || "").trim().split(/\n\s*\n/).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+  // Blocks: "## Heading", "- list item" lines, "| a | b |" table lines (first row = header), else paragraph.
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const cells = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  const paragraphs = t => {
+    const kind = l => /^##\s+/.test(l) ? "h" : l.startsWith("|") ? "t" : /^[-•]\s+/.test(l) ? "l" : "p";
+    const out = [];
+    String(t || "").trim().split(/\n\s*\n/).filter(Boolean).forEach(block => {
+      const groups = [];
+      block.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+        const k = kind(l), g = groups[groups.length - 1];
+        if (g && g.k === k && k !== "h") g.lines.push(l); else groups.push({ k, lines: [l] });
+      });
+      groups.forEach(({ k, lines }) => {
+        if (k === "h") out.push(`<h3 class="pp-h3">${inline(lines[0].replace(/^##\s+/, ""))}</h3>`);
+        else if (k === "t") {
+          const [head, ...body] = lines.filter(l => !/^\|[\s\-:|]+\|?$/.test(l)).map(cells);
+          out.push(`<div class="table-wrap"><table class="plan-table"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead>` +
+            `<tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        } else if (k === "l") out.push(`<ul class="about-list dark">${lines.map(l => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`);
+        else out.push(`<p>${lines.map(inline).join("<br>")}</p>`);
+      });
+    });
+    return out.join("");
+  };
 
   // Default wording for a project page when no description has been written yet
   function defaultDescription(p) {
@@ -170,7 +193,7 @@
         ${p.plot_sizes.length ? `<h2 class="pp-sub">Available Plot Sizes</h2><div class="chips">${p.plot_sizes.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
         ${p.payment_plan ? `<h2 class="pp-sub">Payment Plan</h2><div class="pp-text">${paragraphs(p.payment_plan)}</div>` : ""}
         ${p.keywords.length ? `<div class="chips">${p.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
-        ${p.gallery.length ? `<h2 class="pp-sub">Gallery</h2><div class="gallery">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.name)}" loading="lazy">`).join("")}</div>` : ""}
+        ${p.gallery.length ? `<h2 class="pp-sub">Gallery</h2><div class="gallery">${p.gallery.map(g => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="${esc(p.name)} payment plan and prices" loading="lazy"></a>`).join("")}</div>` : ""}
 
         <h2 class="pp-sub">Location</h2>
         <div class="map"><iframe title="${esc(p.name)} location" src="https://www.google.com/maps?q=${encodeURIComponent(map)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
