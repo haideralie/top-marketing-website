@@ -1,0 +1,118 @@
+# =====================================================================
+#  Top Marketing website admin (Sveltia CMS)
+#  Change "repo" below to your GitHub username/repository name.
+# =====================================================================
+backend:
+  name: github
+  repo: haideralie/top-marketing-website
+  branch: main
+  commit_messages:
+    update: "Website update: {{slug}}"
+
+site_url: https://topmarketingpk.com
+display_url: https://topmarketingpk.com
+logo_url: /images/favicon.png
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  # ---------------------------------------------------------------
+  - name: projects
+    label: Projects
+    files:
+      - name: projects
+        label: Projects & Societies
+        file: content/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.name}} ({{fields.city}})"
+            hint: Drag projects up or down to change their order on the website.
+            fields:
+              - { name: name, label: Project name, widget: string }
+              - name: city
+                label: City group (Locations section)
+                widget: select
+                options: ["Lahore", "Islamabad & Rawalpindi", "Karachi", "Faisalabad", "Multan", "Gujranwala", "Other"]
+                default: Lahore
+              - { name: location, label: Location shown on card, widget: string, default: Lahore }
+              - { name: logo, label: Logo, widget: image, hint: "PNG with a transparent background looks best." }
+              - name: logoBg
+                label: Logo background
+                widget: select
+                options: [{ label: "Light (white)", value: light }, { label: "Dark (black) - for white logos", value: dark }]
+                default: light
+              - { name: price, label: Starting price (optional), widget: string, required: false, hint: 'e.g. "1.2 Million". Shows "Starting From 1.2 Million only". Leave empty to show "Latest prices & payment plans".' }
+              - { name: tag, label: Red badge (optional), widget: string, required: false, hint: 'e.g. "Booking Open", "New Launch", "Possession"' }
+              - { name: keywords, label: Keywords (optional), widget: list, required: false, field: { name: keyword, label: Keyword, widget: string }, hint: 'e.g. Plots, Files, Installments' }
+              - { name: show, label: Show on website, widget: boolean, default: true }
+
+  # ---------------------------------------------------------------
+  - name: settings
+    label: Website Settings
+    files:
+      - name: settings
+        label: Contact, Banner, Numbers, Team & Ticker
+        file: content/settings.json
+        format: json
+        fields:
+          - name: contact
+            label: Contact details
+            widget: object
+            fields:
+              - { name: phone, label: Phone (local format), widget: string, hint: "e.g. 0311-1120122" }
+              - { name: phone_international, label: Phone (international format), widget: string, hint: "e.g. +92 311 1120122. Used for Call buttons." }
+              - { name: whatsapp, label: WhatsApp number, widget: string, hint: "Digits only with country code, no + or 0. e.g. 923111120122" }
+              - { name: email, label: Email, widget: string }
+              - { name: address, label: Office address, widget: text }
+              - { name: facebook, label: Facebook page link, widget: string, required: false }
+              - { name: youtube, label: YouTube channel link, widget: string, required: false }
+          - name: hero
+            label: Top banner
+            widget: object
+            fields:
+              - { name: kicker, label: Small line above headline, widget: string }
+              - { name: title, label: Headline, widget: text, hint: "Press Enter to start a new line." }
+              - { name: subtitle, label: Text under headline, widget: text }
+              - name: images
+                label: Banner photos (slideshow)
+                widget: list
+                required: false
+                hint: Wide photos, at least 1600px wide. Leave empty to show the drawn skyline.
+                field: { name: image, label: Photo, widget: image }
+          - name: stats
+            label: Numbers (Execution section)
+            label_singular: Number
+            widget: list
+            required: false
+            hint: The section stays hidden while this list is empty.
+            summary: "{{fields.value}}{{fields.suffix}} {{fields.label}}"
+            fields:
+              - { name: label, label: Label, widget: string, hint: 'e.g. "Projects Marketed"' }
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: suffix, label: After number, widget: string, required: false, hint: 'e.g. "+" or "K"' }
+              - name: icon
+                label: Icon
+                widget: select
+                options: [building, home, users, map, chart]
+                default: building
+          - name: team
+            label: Leadership
+            label_singular: Person
+            widget: list
+            required: false
+            hint: The section stays hidden while this list is empty.
+            summary: "{{fields.name}} - {{fields.role}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Position, widget: string }
+              - { name: image, label: Photo, widget: image, required: false }
+          - name: ticker
+            label: Scrolling red ticker
+            label_singular: Line
+            widget: list
+            field: { name: line, label: Line, widget: string }

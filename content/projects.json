@@ -1,0 +1,81 @@
+{
+  "projects": [
+    {
+      "name": "Lahore Smart City",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/lahore-smart-city.png",
+      "logoBg": "dark",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "Soul City",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/soul-city.png",
+      "logoBg": "dark",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "DHA Lahore",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/dha-lahore.png",
+      "logoBg": "light",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "Lake City",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/lake-city.png",
+      "logoBg": "light",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "SA Gardens",
+      "city": "Lahore",
+      "location": "Lahore",
+      "logo": "/images/projects/sa-gardens.png",
+      "logoBg": "light",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "Capital Smart City",
+      "city": "Islamabad & Rawalpindi",
+      "location": "Islamabad",
+      "logo": "/images/projects/capital-smart-city.png",
+      "logoBg": "light",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    },
+    {
+      "name": "DHA Gandhara",
+      "city": "Islamabad & Rawalpindi",
+      "location": "Islamabad - Rawalpindi",
+      "logo": "/images/projects/dha-gandhara.png",
+      "logoBg": "light",
+      "price": "",
+      "tag": "",
+      "keywords": [],
+      "show": true
+    }
+  ]
+}
