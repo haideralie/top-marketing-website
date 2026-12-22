@@ -7,3 +7,16 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Old addresses from the previous website -> new pages (301 = permanent)
+[[redirects]]
+  from = "/lahore-smart-city"
+  to = "/projects/lahore-smart-city/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lahore-smart-city/*"
+  to = "/projects/lahore-smart-city/"
+  status = 301
+  force = true

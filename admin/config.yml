@@ -64,6 +64,13 @@ collections:
               - { name: map_query, label: "Project page: Map search", widget: string, required: false, hint: 'What to show on Google Maps, e.g. "Lahore Smart City, Lahore". Leave empty to use the name and location.' }
               - { name: seo_title, label: "Google title (optional)", widget: string, required: false, hint: "Leave empty for: <Name> Payment Plan & Prices <Year> | Top Real Estate & Marketing" }
               - { name: seo_description, label: "Google description (optional)", widget: text, required: false, hint: "1-2 sentences shown under the title in Google results. Leave empty for an automatic one." }
+              - name: faqs
+                label: "Project page: Extra FAQs"
+                widget: list
+                required: false
+                fields:
+                  - { name: q, label: Question, widget: string }
+                  - { name: a, label: Answer, widget: text }
               - name: map_links
                 label: "Project page: Official map links (PDF)"
                 widget: list

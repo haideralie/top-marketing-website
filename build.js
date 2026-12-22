@@ -156,7 +156,7 @@ for (const p of D.projects) {
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
       { "@type": "ListItem", position: 2, name: "Projects", item: SITE + "/#projects" },
       { "@type": "ListItem", position: 3, name: p.name, item: url } ] },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: R.projectFaqs(p).map(([q, a]) => ({
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: R.projectFaqs(p, D).map(([q, a]) => ({
       "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   const dir = path.join(OUT, "projects", p.slug);
@@ -173,7 +173,7 @@ for (const p of D.projects) {
         { "@type": "ListItem", position: 2, name: "Projects", item: SITE + "/#projects" },
         { "@type": "ListItem", position: 3, name: p.name, item: url },
         { "@type": "ListItem", position: 4, name: ph.name, item: purl } ] },
-      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: R.projectFaqs(ph).map(([q, a]) => ({
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: R.projectFaqs(ph, D).map(([q, a]) => ({
         "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ];
     const pdir = path.join(OUT, "projects", p.slug, ph.slug);

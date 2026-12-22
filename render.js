@@ -163,15 +163,22 @@
       `Our team guides you from your first enquiry to site visit, booking and documentation, so your investment is safe and simple. Contact us for a free consultation and the latest updates on ${p.name}.`;
   }
 
-  function projectFaqs(p) {
-    return [
+  function projectFaqs(p, D) {
+    const C = (D && D.C) || {};
+    const phone = C.phone || "0303-5001006";
+    const addr = C.address || "246-C, 3rd Floor, Commercial Broadway, DHA Phase 8, Lahore";
+    const faqs = [
       [`How can I get the latest price and payment plan of ${p.name}?`,
-       `Message Top Real Estate & Marketing on WhatsApp or call our office, and our team will share the latest prices, payment plan and available plot sizes in ${p.name}.`],
-      [`Can I book a plot in ${p.name} through Top Real Estate & Marketing?`,
-       `Yes. Our team helps you choose the right plot, arranges a site visit and guides you through booking and documentation in ${p.name}.`],
-      [`Where is your office?`,
-       `Our head office is at 246-C, 3rd Floor, Commercial Broadway, DHA Phase 8, Lahore. Your first consultation is free.`],
+       `Message Top Real Estate & Marketing on WhatsApp or call ${phone}, and our team will share the latest prices, payment plan and available options in ${p.name}.`],
+      [`How do I contact a ${p.name} dealer?`,
+       `Top Real Estate & Marketing deals in ${p.name}. Call or WhatsApp us on ${phone}, or visit our office at ${addr}. We arrange site visits and handle booking and documentation.`],
+      [`Where is the ${p.name} office?`,
+       `Official matters such as transfers and approvals are handled at the developer's own site office. For buying or selling in ${p.name}, you can visit our office at ${addr} or call ${phone} – we will guide you through every step.`],
+      [`Can I book in ${p.name} through Top Real Estate & Marketing?`,
+       `Yes. Our team helps you choose the right plot or unit, arranges a site visit and guides you through booking and documentation in ${p.name}.`],
     ];
+    (p.faqs || []).forEach(f => { if (f && f.q && f.a) faqs.push([f.q, f.a]); });
+    return faqs;
   }
 
   // Inner <main> content of a project page
@@ -179,7 +186,7 @@
     const others = p.parent ? ((D.projects.find(o => o.slug === p.parent.slug) || {}).phases || []).filter(o => o.slug !== p.slug) : D.projects.filter(o => o.slug !== p.slug);
     const waMsg = D.wa(`Assalam o Alaikum, please share the latest price and payment plan of ${p.name}.`);
     const map = p.map_query || `${p.name}, ${p.location || p.city}`;
-    const faqs = projectFaqs(p);
+    const faqs = projectFaqs(p, D);
     return `
   <section class="pp-hero">
     <div class="container pp-hero-inner">
