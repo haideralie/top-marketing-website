@@ -219,7 +219,8 @@
   function sideForm(D, title, selected) {
     return `
       <aside class="pp-side">
-        <form class="lead-form side" id="leadForm">
+        <form class="lead-form side" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="lead"><input type="hidden" name="page" value=""><p hidden><label>Leave empty: <input name="bot-field"></label></p>
           <h3>${esc(title)}</h3>
           <p class="form-note">Our consultant will reply on WhatsApp.</p>
           <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>

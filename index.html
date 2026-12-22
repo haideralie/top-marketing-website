@@ -180,7 +180,8 @@
   <section class="section bg-light" id="contact">
     <div class="container">
       <div class="section-head"><h3 class="label">Guide</h3><h2>Get Expert Advice, Free</h2><p>Leave your details and our property consultant will contact you on WhatsApp.</p></div>
-      <form class="lead-form" id="leadForm">
+      <form class="lead-form" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="lead"><input type="hidden" name="page" value=""><p hidden><label>Leave empty: <input name="bot-field"></label></p>
         <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
         <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
         <div class="field"><label for="f-project">Project</label><select id="f-project" name="project"></select></div>

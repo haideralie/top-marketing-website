@@ -85,9 +85,17 @@
   const form = $("leadForm");
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
-    const f = e.target;
-    const msg = `Assalam o Alaikum, I filled the form on your website.\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\nProject: ${f.project.value}\nInterested in: ${f.interest.value}`;
+    const f = e.target, v = n => (f.elements.namedItem(n) || {}).value || "";
+    if (v("bot-field")) return;
+    const page = f.elements.namedItem("page"); if (page) page.value = location.pathname;
+    // 1) Save the lead in Netlify Forms (works even if the visitor never presses Send in WhatsApp)
+    const body = new URLSearchParams(new FormData(f)).toString();
+    try { fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body, keepalive: true }).catch(() => {}); } catch (_) {}
+    // 2) Open WhatsApp with the same details
+    const msg = `Assalam o Alaikum, I filled the form on your website.\n\nName: ${v("name")}\nPhone: ${v("phone")}\nProject: ${v("project")}\nInterested in: ${v("interest")}`;
     window.open(wa(msg), "_blank");
+    const btn = f.querySelector('button[type="submit"]');
+    if (btn) { btn.textContent = "THANK YOU – WE WILL CONTACT YOU"; btn.disabled = true; }
   });
 
   // ---- Mobile menu
