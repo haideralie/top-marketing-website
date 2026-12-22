@@ -102,25 +102,34 @@
       "location": "Multan Road, Lahore",
       "logo": "/images/projects/parkview-city.png",
       "logoBg": "light",
-      "price": "",
-      "tag": "New",
+      "price": "PKR 1.25 Crore",
+      "tag": "New Launch – Townhouses",
       "keywords": [],
       "show": true,
-      "offer_type": "Residential plots, villas & commercial",
-      "plan_summary": "Contact us for the latest plan",
-      "description": "ParkView City Lahore is a housing society by Vision Group on main Multan Road, near Thokar Niaz Baig, Lahore. It offers residential plots, villas and commercial properties in a gated, planned community.\n\nTop Real Estate & Marketing deals in ParkView City Lahore. Message us on WhatsApp for the latest prices, available plots and payment plans, or visit our office in DHA Phase 8, Lahore. We arrange site visits and handle booking and transfer from start to finish.",
+      "offer_type": "Townhouses (Ground, 1st, 2nd & 3rd floor)",
+      "plan_summary": "25% booking + 6 quarterly installments (18 months)",
+      "description": "ParkView City Lahore, by Vision Group on main Multan Road near Thokar Niaz Baig, has newly launched Townhouses on an easy 18-month installment plan. Choose a ground, 1st, 2nd or 3rd floor unit, starting from PKR 1.25 Crore.\n\nBook with 25% and pay the balance in 6 equal quarterly installments. Top Real Estate & Marketing helps you pick the right floor, arranges a site visit and handles booking and documentation from start to finish.",
       "features": [
+        "Newly launched Townhouses",
+        "Booking with only 25%",
+        "18 months – 6 quarterly installments",
+        "Ground, 1st, 2nd & 3rd floor units",
         "Developed by Vision Group",
-        "Main Multan Road, near Thokar Niaz Baig",
-        "Residential plots, villas & commercial",
-        "Gated, planned community"
+        "Main Multan Road, near Thokar Niaz Baig"
       ],
-      "plot_sizes": [],
-      "payment_plan": "",
-      "gallery": [],
+      "plot_sizes": [
+        "Ground Floor",
+        "1st Floor",
+        "2nd Floor",
+        "3rd Floor"
+      ],
+      "payment_plan": "## ParkView City Lahore Townhouses – 18 Months Installment Plan\nBooking with 25%, balance in 6 quarterly installments.\n\n| Floor | Total Price | 25% Booking | Each Quarter (×6) |\n|---|---|---|---|\n| Ground Floor | PKR 1.35 Crore | PKR 33.75 Lakh | PKR 16.875 Lakh |\n| 1st Floor | PKR 1.25 Crore | PKR 31.25 Lakh | PKR 15.625 Lakh |\n| 2nd Floor | PKR 1.25 Crore | PKR 31.25 Lakh | PKR 15.625 Lakh |\n| 3rd Floor | PKR 1.30 Crore | PKR 32.50 Lakh | PKR 16.250 Lakh |\n\nPrices are subject to change. Contact us for the latest availability.",
+      "gallery": [
+        "/images/uploads/parkview-city-lahore-townhouses-payment-plan.jpg"
+      ],
       "map_query": "ParkView City, Multan Road, Lahore",
-      "seo_title": "ParkView City Lahore Payment Plan & Plot Prices 2026 | Top Real Estate & Marketing",
-      "seo_description": "ParkView City Lahore by Vision Group on Multan Road: latest plot prices, payment plans and available plots. Buy or sell with Top Real Estate & Marketing, DHA Phase 8 Lahore."
+      "seo_title": "ParkView City Lahore Townhouses Payment Plan 2026 – From PKR 1.25 Crore | Top Real Estate & Marketing",
+      "seo_description": "ParkView City Lahore Townhouses payment plan 2026: from PKR 1.25 Crore, 25% booking and 6 quarterly installments over 18 months. Book with Top Real Estate & Marketing."
     },
     {
       "name": "DHA Lahore",
