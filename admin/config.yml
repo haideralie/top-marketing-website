@@ -64,6 +64,40 @@ collections:
               - { name: map_query, label: "Project page: Map search", widget: string, required: false, hint: 'What to show on Google Maps, e.g. "Lahore Smart City, Lahore". Leave empty to use the name and location.' }
               - { name: seo_title, label: "Google title (optional)", widget: string, required: false, hint: "Leave empty for: <Name> Payment Plan & Prices <Year> | Top Real Estate & Marketing" }
               - { name: seo_description, label: "Google description (optional)", widget: text, required: false, hint: "1-2 sentences shown under the title in Google results. Leave empty for an automatic one." }
+              - name: map_links
+                label: "Project page: Official map links (PDF)"
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Button text, widget: string }
+                  - { name: url, label: "Link (https://...)", widget: string }
+              - name: phases
+                label: "Phases / sub-pages (e.g. DHA phases)"
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                hint: "Each phase gets its own page under this project, e.g. /projects/dha-lahore/phase-6/"
+                fields:
+                  - { name: name, label: Phase name, widget: string, hint: 'e.g. "DHA Phase 6"' }
+                  - { name: show, label: Show on website, widget: boolean, default: true }
+                  - { name: tag, label: Red badge (optional), widget: string, required: false }
+                  - { name: price, label: Starting price (optional), widget: string, required: false }
+                  - { name: offer_type, label: "What is available (short)", widget: string, required: false }
+                  - { name: description, label: About text, widget: text, required: false }
+                  - { name: features, label: Key features, widget: list, required: false, field: { name: feature, label: Feature, widget: string } }
+                  - { name: payment_plan, label: "Rates / payment plan", widget: text, required: false, hint: "Same tips as above: ## heading, - list, | table |" }
+                  - { name: map_image, label: "Map image (optional)", widget: image, required: false }
+                  - { name: map_title, label: Map heading, widget: string, required: false }
+                  - name: map_links
+                    label: "Official map links (PDF)"
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: label, label: Button text, widget: string }
+                      - { name: url, label: "Link (https://...)", widget: string }
+                  - { name: map_query, label: Google Maps search, widget: string, required: false }
+                  - { name: seo_title, label: "Google title (optional)", widget: string, required: false }
+                  - { name: seo_description, label: "Google description (optional)", widget: text, required: false }
 
   # ---------------------------------------------------------------
   - name: settings

@@ -163,6 +163,24 @@ for (const p of D.projects) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), pageShell({ url, title, description, extraSchema, main: R.projectPageBody(D, p) }));
   urls.push({ loc: url, priority: "0.8" });
+  for (const ph of p.phases || []) {
+    const purl = `${SITE}${R.projectUrl(ph)}`;
+    const ptitle = ph.seo_title || `${ph.name} File Rates, Map & Prices ${year} | ${BRAND}`;
+    const pdesc = ph.seo_description || `${ph.name} latest file rates, plot prices and official map${ph.price ? ` (from ${ph.price})` : ""}. Buy or sell in ${ph.name} with ${BRAND}, DHA Phase 8 Lahore.`;
+    const pschema = [
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Projects", item: SITE + "/#projects" },
+        { "@type": "ListItem", position: 3, name: p.name, item: url },
+        { "@type": "ListItem", position: 4, name: ph.name, item: purl } ] },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: R.projectFaqs(ph).map(([q, a]) => ({
+        "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ];
+    const pdir = path.join(OUT, "projects", p.slug, ph.slug);
+    fs.mkdirSync(pdir, { recursive: true });
+    fs.writeFileSync(path.join(pdir, "index.html"), pageShell({ url: purl, title: ptitle, description: pdesc, extraSchema: pschema, main: R.projectPageBody(D, ph) }));
+    urls.push({ loc: purl, priority: "0.7" });
+  }
 }
 
 // ---------- landing page: installments in Lahore ----------

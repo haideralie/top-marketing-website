@@ -31,6 +31,22 @@
       tour_url: /^https?:\/\//.test(p.virtual_tour || "") ? p.virtual_tour : "",
       map_image: p.map_image || "", map_title: p.map_title || "",
       gallery: (p.gallery || []).map(g => (typeof g === "string" ? g : g && g.image)).filter(Boolean),
+      map_links: (p.map_links || []).filter(l => l && /^https?:\/\//.test(l.url || "")),
+    })).map(p => ({
+      ...p,
+      phases: (p.phases || []).filter(ph => ph && ph.show !== false && ph.name).map(ph => ({
+        ...ph,
+        slug: slugify(ph.slug || ph.name),
+        parent: { name: p.name, slug: p.slug },
+        city: p.city, location: ph.location || p.location,
+        logo: ph.logo || p.logo, logoBg: ph.logoBg || p.logoBg,
+        keywords: ph.keywords || [], features: ph.features || [], plot_sizes: ph.plot_sizes || [],
+        tour_url: /^https?:\/\//.test(ph.virtual_tour || "") ? ph.virtual_tour : "",
+        map_image: ph.map_image || "", map_title: ph.map_title || "",
+        gallery: (ph.gallery || []).map(g => (typeof g === "string" ? g : g && g.image)).filter(Boolean),
+        map_links: (ph.map_links || []).filter(l => l && /^https?:\/\//.test(l.url || "")),
+        map_query: ph.map_query || `${ph.name}, Lahore`,
+      })),
     }));
     return {
       S, C, projects, whatsapp, callIntl,
@@ -39,7 +55,7 @@
     };
   }
 
-  const projectUrl = p => `/projects/${p.slug}/`;
+  const projectUrl = p => p.parent ? `/projects/${p.parent.slug}/${p.slug}/` : `/projects/${p.slug}/`;
 
   function priceLine(p) {
     return p.price
@@ -160,14 +176,14 @@
 
   // Inner <main> content of a project page
   function projectPageBody(D, p) {
-    const others = D.projects.filter(o => o.slug !== p.slug);
+    const others = p.parent ? ((D.projects.find(o => o.slug === p.parent.slug) || {}).phases || []).filter(o => o.slug !== p.slug) : D.projects.filter(o => o.slug !== p.slug);
     const waMsg = D.wa(`Assalam o Alaikum, please share the latest price and payment plan of ${p.name}.`);
     const map = p.map_query || `${p.name}, ${p.location || p.city}`;
     const faqs = projectFaqs(p);
     return `
   <section class="pp-hero">
     <div class="container pp-hero-inner">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/#projects">Projects</a> <span>›</span> <span>${esc(p.name)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/#projects">Projects</a> <span>›</span> ${p.parent ? `<a href="/projects/${esc(p.parent.slug)}/">${esc(p.parent.name)}</a> <span>›</span> ` : ""}<span>${esc(p.name)}</span></nav>
       <div class="pp-head">
         <div class="pp-logo ${p.logoBg === "dark" ? "dark" : ""}">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)} logo">` : `<span>${esc(p.name)}</span>`}</div>
         <div>
@@ -194,6 +210,8 @@
         ${p.features.length ? `<h2 class="pp-sub">Key Features</h2><ul class="about-list dark">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
         ${p.plot_sizes.length ? `<h2 class="pp-sub">Available Plot Sizes</h2><div class="chips">${p.plot_sizes.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
         ${p.payment_plan ? `<h2 class="pp-sub">Payment Plan</h2><div class="pp-text">${paragraphs(p.payment_plan)}</div>` : ""}
+        ${(p.phases || []).length ? `<h2 class="pp-sub">${esc(p.name)} Phases – Rates &amp; Maps</h2><div class="table-wrap"><table class="plan-table compare"><thead><tr><th>Phase</th><th>Available</th><th>Starting From</th><th></th></tr></thead><tbody>${p.phases.map(ph => `<tr><td><a href="${projectUrl(ph)}"><strong>${esc(ph.name)}</strong></a></td><td>${esc(ph.offer_type || "Plots, files & houses")}</td><td>${ph.price ? esc(ph.price) : "Ask for today's rate"}</td><td><a href="${projectUrl(ph)}">${ph.map_links.length ? "Rates &amp; map ›" : "View details ›"}</a></td></tr>`).join("")}</tbody></table></div>` : ""}
+        ${p.map_links.length ? `<h2 class="pp-sub">Official ${esc(p.name)} Map${p.map_links.length > 1 ? "s" : ""}</h2><div class="map-links">${p.map_links.map(l => `<a class="btn btn-red" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "View official map")} (PDF)</a>`).join("")}</div><p class="pp-text"><small>Official map${p.map_links.length > 1 ? "s" : ""} published by ${esc((p.parent || p).name.split(" ")[0])} – opens in a new tab.</small></p>` : ""}
         ${p.keywords.length ? `<div class="chips">${p.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
         ${p.map_image ? (() => { const t = p.map_title || `${p.name} Map`; const prev = p.map_image.replace(/(\.[a-z]+)$/i, "-preview$1"); return `<h2 class="pp-sub">${esc(t)}</h2><a class="pp-map" href="${esc(p.map_image)}" target="_blank" rel="noopener"><img src="${esc(prev)}" onerror="this.onerror=null;this.src='${esc(p.map_image)}'" alt="${esc(t)}" loading="lazy"><span>Tap to open the full-size map</span></a>`; })() : ""}
         ${p.tour_url ? `<h2 class="pp-sub">Explore ${esc(p.name)} in 360°</h2><a class="pp-tour" href="${esc(p.tour_url)}" target="_blank" rel="noopener"><span class="pp-tour-icon">360°</span><span><strong>Take a virtual tour of ${esc(p.name)}</strong><small>Walk through the society online before your site visit. Opens in a new tab.</small></span><span class="btn btn-red">Open Virtual Tour</span></a>` : ""}
@@ -206,14 +224,14 @@
         <div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
       </article>
 
-      ${sideForm(D, `Get ${p.name} Details`, p.name)}
+      ${sideForm(D, `Get ${p.name} Details`, p.parent ? p.parent.name : p.name)}
     </div>
   </section>
 
   ${others.length ? `
   <section class="section bg-light">
     <div class="container">
-      <div class="section-head"><h3 class="label">More Projects</h3><h2>Other Societies We Deal In</h2></div>
+      <div class="section-head"><h3 class="label">${p.parent ? esc(p.parent.name) : "More Projects"}</h3><h2>${p.parent ? `Other ${esc(p.parent.name)} Phases` : "Other Societies We Deal In"}</h2></div>
       <div class="project-grid">${projectCards({ ...D, projects: others })}</div>
     </div>
   </section>` : ""}`;

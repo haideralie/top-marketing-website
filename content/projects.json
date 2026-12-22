@@ -147,13 +147,14 @@
       "tag": "Daily File Rates",
       "keywords": [],
       "show": true,
-      "offer_type": "Plot files: 5 Marla – 1 Kanal + commercial (Phases 7, 9, 9 Town, 13)",
+      "offer_type": "All phases: plots, files & houses (Phase 1–13)",
       "plan_summary": "Allocation / affidavit files – daily market rates",
-      "description": "Buy and sell DHA Lahore plot files with Top Real Estate & Marketing. We deal in residential and commercial files across DHA Phase 7, Phase 9, DHA 9 Town and Phase 13, with allocation and affidavit files from 5 Marla to 1 Kanal and 4 Marla commercial.\n\nDHA file rates change daily. Below are our latest rates; message us on WhatsApp for today's price and available files. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+      "description": "Top Real Estate & Marketing deals in all phases of DHA Lahore – from established Phases 1 to 8 to Phase 9 Prism, Phase 9 Town, Phase 11 Rahbar, Phase 12 EME and the new file-based Phases 10 and 13. We help you buy and sell plots, files and houses, and handle verification and transfer from start to finish.\n\nDHA rates change daily. Choose a phase below for its latest rates and official map, or message us on WhatsApp for today's rate. Our office is in DHA Phase 8, Lahore.",
       "features": [
-        "Residential & commercial files",
+        "All DHA Lahore phases – 1 to 13",
+        "Residential & commercial plots, files and houses",
         "Allocation and affidavit files",
-        "Phase 7, Phase 9, DHA 9 Town & Phase 13",
+        "Official DHA maps for every phase",
         "Daily updated market rates",
         "Verification & transfer support"
       ],
@@ -162,11 +163,328 @@
         "7 Marla",
         "10 Marla",
         "1 Kanal",
+        "2 Kanal",
         "4 Marla Commercial"
       ],
-      "payment_plan": "## DHA Lahore File Rates (updated 3 Nov 2026)\nRates change daily. Contact us for today's rate.\n\n## DHA Phase 13 Files\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 18.00 Lac |\n| 10 Marla Allocation | PKR 27.50 Lac |\n| 1 Kanal (20 Marla) Allocation | PKR 56.00 Lac |\n\n## DHA Phase 9 Files\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 45.00 Lac |\n| 5 Marla Affidavit | PKR 51.00 Lac |\n| 10 Marla Allocation | PKR 85.00 Lac |\n| 1 Kanal (20 Marla) Allocation | PKR 150 Lac |\n| 4 Marla Commercial Allocation | PKR 193 Lac |\n| 4 Marla Commercial Affidavit | PKR 210 Lac |\n\n## DHA 9 Town Files\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 55.50 Lac |\n| 5 Marla Affidavit | PKR 61.00 Lac |\n| 4 Marla Commercial Allocation | PKR 210 Lac |\n| 4 Marla Commercial Affidavit | PKR 220 Lac |\n\n## DHA Phase 7 Files\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 30.00 Lac |\n| 5 Marla Affidavit | PKR 32.50 Lac |\n| 7 Marla Allocation | PKR 45.50 Lac |\n| 4 Marla Commercial Allocation | PKR 131 Lac |\n| 4 Marla Commercial Affidavit | PKR 150 Lac |\n\n## DHA Quetta Files\n| File | Rate |\n|---|---|\n| 5 Marla Barcode | PKR 7.25 Lac |\n| 10 Marla Barcode | PKR 11.00 Lac |\n| 1 Kanal Barcode | PKR 17.00 Lac |\n| 1 Kanal 2nd Ballot | PKR 16.75 Lac |",
-      "seo_title": "DHA Lahore File Rates 2026 – Phase 7, 9, 9 Town & 13 Daily Rates | Top Real Estate & Marketing",
-      "seo_description": "Latest DHA Lahore file rates: Phase 13 5 Marla from PKR 18 Lac, Phase 9, DHA 9 Town and Phase 7 allocation, affidavit and commercial files. Buy or sell with Top Real Estate & Marketing, DHA Phase 8."
+      "payment_plan": "## Other DHA Files – DHA Quetta (updated 3 Nov 2026)\n\n| File | Rate |\n|---|---|\n| 5 Marla Barcode | PKR 7.25 Lac |\n| 10 Marla Barcode | PKR 11.00 Lac |\n| 1 Kanal Barcode | PKR 17.00 Lac |\n| 1 Kanal 2nd Ballot | PKR 16.75 Lac |",
+      "seo_title": "DHA Lahore All Phases – File Rates & Maps 2026 (Phase 1–13) | Top Real Estate & Marketing",
+      "seo_description": "DHA Lahore file rates and official maps for every phase: Phase 1–8, 9 Prism, 9 Town, 10, 11 Rahbar, 12 EME and 13. Buy or sell with Top Real Estate & Marketing, DHA Phase 8.",
+      "phases": [
+        {
+          "name": "DHA Phase 1",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 1 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 1 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase I Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-I.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 1, Lahore",
+          "slug": "phase-1"
+        },
+        {
+          "name": "DHA Phase 2",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 2 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 2 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase II Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-II.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 2, Lahore",
+          "slug": "phase-2"
+        },
+        {
+          "name": "DHA Phase 3",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 3 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 3 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase III Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-III-1.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 3, Lahore",
+          "slug": "phase-3"
+        },
+        {
+          "name": "DHA Phase 4",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 4 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 4 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase IV Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/08/PHASE-IV-1.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 4, Lahore",
+          "slug": "phase-4"
+        },
+        {
+          "name": "DHA Phase 5",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 5 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 5 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase V Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-V-2.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 5, Lahore",
+          "slug": "phase-5"
+        },
+        {
+          "name": "DHA Phase 6",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 6 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 6 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase VI Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-VI-2.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 6, Lahore",
+          "slug": "phase-6"
+        },
+        {
+          "name": "DHA Phase 7",
+          "show": true,
+          "price": "PKR 30 Lac",
+          "offer_type": "5 & 7 Marla files, 4 Marla commercial",
+          "description": "DHA Phase 7 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 7 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "## DHA Phase 7 File Rates (updated 3 Nov 2026)\nRates change daily. Contact us for today's rate.\n\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 30.00 Lac |\n| 5 Marla Affidavit | PKR 32.50 Lac |\n| 7 Marla Allocation | PKR 45.50 Lac |\n| 4 Marla Commercial Allocation | PKR 131 Lac |\n| 4 Marla Commercial Affidavit | PKR 150 Lac |",
+          "map_links": [
+            {
+              "label": "Phase VII Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/08/PHASE-VII-1.pdf"
+            },
+            {
+              "label": "Phase VII – Sector Y Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/07/PH-VII-PART-OF-SEC-Y.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 7, Lahore",
+          "slug": "phase-7"
+        },
+        {
+          "name": "DHA Phase 8",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 8 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 8 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Includes IVY Green, CBW, Air Avenue & Ex Park View",
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase VIII Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-VIII-3.pdf"
+            },
+            {
+              "label": "Phase VIII – IVY Green Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-VIII-SEC-Z.pdf"
+            },
+            {
+              "label": "Phase VIII – CBW Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-VIII-CBW-1.pdf"
+            },
+            {
+              "label": "Phase VIII – Air Avenue Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-VIII-AIR-AVENUE.pdf"
+            },
+            {
+              "label": "Phase VIII – Ex Park View Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/08/PHASE-VIII-PV.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 8, Lahore",
+          "slug": "phase-8"
+        },
+        {
+          "name": "DHA Phase 9 Prism",
+          "show": true,
+          "price": "PKR 45 Lac",
+          "offer_type": "5, 10 Marla & 1 Kanal files, 4 Marla commercial",
+          "description": "DHA Phase 9 Prism is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 9 Prism – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "## DHA Phase 9 Prism File Rates (updated 3 Nov 2026)\nRates change daily. Contact us for today's rate.\n\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 45.00 Lac |\n| 5 Marla Affidavit | PKR 51.00 Lac |\n| 10 Marla Allocation | PKR 85.00 Lac |\n| 1 Kanal (20 Marla) Allocation | PKR 150 Lac |\n| 4 Marla Commercial Allocation | PKR 193 Lac |\n| 4 Marla Commercial Affidavit | PKR 210 Lac |",
+          "map_links": [
+            {
+              "label": "Phase IX Prism Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-IX-PRISM-3.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 9 Prism, Lahore",
+          "slug": "phase-9-prism"
+        },
+        {
+          "name": "DHA Phase 9 Town",
+          "show": true,
+          "price": "PKR 55.5 Lac",
+          "offer_type": "5 Marla files, 4 Marla commercial",
+          "description": "DHA Phase 9 Town is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 9 Town – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "## DHA Phase 9 Town File Rates (updated 3 Nov 2026)\nRates change daily. Contact us for today's rate.\n\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 55.50 Lac |\n| 5 Marla Affidavit | PKR 61.00 Lac |\n| 4 Marla Commercial Allocation | PKR 210 Lac |\n| 4 Marla Commercial Affidavit | PKR 220 Lac |",
+          "map_links": [
+            {
+              "label": "Phase IX Town Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-IX-TOWN-2.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 9 Town, Lahore",
+          "slug": "phase-9-town"
+        },
+        {
+          "name": "DHA Phase 10",
+          "show": true,
+          "price": "",
+          "offer_type": "Files – residential & commercial",
+          "description": "DHA Phase 10 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 10 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [],
+          "map_query": "DHA Phase 10, Lahore",
+          "slug": "phase-10"
+        },
+        {
+          "name": "DHA Phase 11 Rahbar",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 11 Rahbar is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 11 Rahbar – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Rahbar Sectors 1–3 Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-XI-1-3.pdf"
+            },
+            {
+              "label": "Rahbar Sector 4 Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/03/PHASE-XI-4.pdf"
+            },
+            {
+              "label": "Rahbar Sector 5 Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/08/PHASE-XI-SEC-5.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 11 Rahbar, Lahore",
+          "slug": "phase-11-rahbar"
+        },
+        {
+          "name": "DHA Phase 12 EME",
+          "show": true,
+          "price": "",
+          "offer_type": "Plots, files & houses",
+          "description": "DHA Phase 12 EME is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 12 EME – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "",
+          "map_links": [
+            {
+              "label": "Phase XII EME Map",
+              "url": "https://dhalahore.org/wp-content/uploads/2026/12/PHASE-XII-EME.pdf"
+            }
+          ],
+          "map_query": "DHA Phase 12 EME, Lahore",
+          "slug": "phase-12-eme"
+        },
+        {
+          "name": "DHA Phase 13",
+          "show": true,
+          "price": "PKR 18 Lac",
+          "offer_type": "5, 10 Marla & 1 Kanal files",
+          "description": "DHA Phase 13 is part of Defence Housing Authority (DHA) Lahore. Top Real Estate & Marketing deals in plots, files and houses in Phase 13 – buying, selling and transfers.\n\nRates in DHA change daily, so message us on WhatsApp or call for today's rate and available inventory. Our office is in DHA Phase 8, Lahore, and we handle verification and transfer from start to finish.",
+          "features": [
+            "Buy, sell & transfer support",
+            "Verified files and plots",
+            "Today's rates on WhatsApp"
+          ],
+          "payment_plan": "## DHA Phase 13 File Rates (updated 3 Nov 2026)\nRates change daily. Contact us for today's rate.\n\n| File | Rate |\n|---|---|\n| 5 Marla Allocation | PKR 18.00 Lac |\n| 10 Marla Allocation | PKR 27.50 Lac |\n| 1 Kanal (20 Marla) Allocation | PKR 56.00 Lac |",
+          "map_links": [],
+          "map_query": "DHA Phase 13, Lahore",
+          "seo_title": "DHA Phase 13 File Rate Today 2026 – 5 Marla, 10 Marla, 1 Kanal | Top Real Estate & Marketing",
+          "slug": "phase-13"
+        }
+      ]
     },
     {
       "name": "Lake City",
