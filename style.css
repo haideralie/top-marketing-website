@@ -393,3 +393,9 @@ html, body { overflow-x: hidden; }
 @media (max-width:640px){ .pp-tour { flex-wrap:wrap; } .pp-tour .btn { margin-left:0; width:100%; text-align:center; } }
 
 .map-links { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 8px; }
+
+/* Call / WhatsApp box */
+.pp-cta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:20px; margin:22px 0 8px; border-radius:12px; background:var(--light); border-left:5px solid var(--red); }
+.pp-cta div { flex:1 1 260px; } .pp-cta strong { display:block; font-size:1.05rem; } .pp-cta small { display:block; opacity:.75; margin-top:4px; }
+.pp-cta .btn-white { border:1px solid var(--line); }
+@media (max-width:640px){ .pp-cta .btn { flex:1 1 100%; text-align:center; } }
