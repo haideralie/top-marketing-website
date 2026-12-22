@@ -378,3 +378,8 @@ html, body { overflow-x: hidden; }
 .plan-table tbody tr:nth-child(even) td { background: var(--light); }
 .gallery a { display: block; }
 .plan-table.compare { min-width: 640px; } .plan-table.compare td { white-space: normal; } .plan-table.compare td:last-child { white-space: nowrap; }
+
+/* Society map */
+.pp-map { display:block; position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:8px 0 18px; }
+.pp-map img { display:block; width:100%; height:auto; }
+.pp-map span { position:absolute; right:12px; bottom:12px; background:rgba(18,18,18,.82); color:#fff; font-size:.82rem; padding:6px 12px; border-radius:20px; }

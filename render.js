@@ -28,6 +28,7 @@
       slug: slugify(p.slug || p.name),
       city: p.city || "Other",
       keywords: p.keywords || [], features: p.features || [], plot_sizes: p.plot_sizes || [],
+      map_image: p.map_image || "", map_title: p.map_title || "",
       gallery: (p.gallery || []).map(g => (typeof g === "string" ? g : g && g.image)).filter(Boolean),
     }));
     return {
@@ -193,6 +194,7 @@
         ${p.plot_sizes.length ? `<h2 class="pp-sub">Available Plot Sizes</h2><div class="chips">${p.plot_sizes.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
         ${p.payment_plan ? `<h2 class="pp-sub">Payment Plan</h2><div class="pp-text">${paragraphs(p.payment_plan)}</div>` : ""}
         ${p.keywords.length ? `<div class="chips">${p.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
+        ${p.map_image ? (() => { const t = p.map_title || `${p.name} Map`; const prev = p.map_image.replace(/(\.[a-z]+)$/i, "-preview$1"); return `<h2 class="pp-sub">${esc(t)}</h2><a class="pp-map" href="${esc(p.map_image)}" target="_blank" rel="noopener"><img src="${esc(prev)}" onerror="this.onerror=null;this.src='${esc(p.map_image)}'" alt="${esc(t)}" loading="lazy"><span>Tap to open the full-size map</span></a>`; })() : ""}
         ${p.gallery.length ? `<h2 class="pp-sub">Gallery</h2><div class="gallery">${p.gallery.map(g => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="${esc(p.name)} payment plan and prices" loading="lazy"></a>`).join("")}</div>` : ""}
 
         <h2 class="pp-sub">Location</h2>
