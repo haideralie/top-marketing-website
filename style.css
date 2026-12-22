@@ -383,3 +383,11 @@ html, body { overflow-x: hidden; }
 .pp-map { display:block; position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:8px 0 18px; }
 .pp-map img { display:block; width:100%; height:auto; }
 .pp-map span { position:absolute; right:12px; bottom:12px; background:rgba(18,18,18,.82); color:#fff; font-size:.82rem; padding:6px 12px; border-radius:20px; }
+
+/* Virtual tour box */
+.pp-tour { display:flex; align-items:center; gap:18px; padding:20px; margin:8px 0 18px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(135deg,#121212,#2a0a0e); color:#fff; text-decoration:none; }
+.pp-tour-icon { flex:0 0 64px; height:64px; border-radius:50%; border:2px solid var(--red-bright); display:grid; place-items:center; font-weight:700; }
+.pp-tour strong { display:block; font-size:1.05rem; }
+.pp-tour small { display:block; opacity:.8; margin-top:4px; }
+.pp-tour .btn { margin-left:auto; white-space:nowrap; }
+@media (max-width:640px){ .pp-tour { flex-wrap:wrap; } .pp-tour .btn { margin-left:0; width:100%; text-align:center; } }

@@ -57,6 +57,7 @@ collections:
               - { name: offer_type, label: "What is offered (short)", widget: string, required: false, hint: "e.g. 5 Marla Villas, or 5 Marla - 2 Kanal Plots. Shown on the installments page." }
               - { name: plan_summary, label: "Payment plan in one line", widget: string, required: false, hint: "e.g. 20% down, 3 years monthly. Shown on the installments page." }
               - { name: payment_plan, label: "Project page: Payment plan", widget: text, required: false, hint: "Tips: a line starting with ## is a heading. Lines starting with - make a list. Lines like | Size | Price | make a table (first line = headings)." }
+              - { name: virtual_tour, label: "Project page: Virtual tour link (360°)", widget: string, required: false, hint: "Full link starting with https:// – shows a 360° Virtual Tour button" }
               - { name: map_image, label: "Project page: Map / master plan (full size)", widget: image, required: false, hint: "Upload a large map. Optional: also upload a smaller copy named the same with -preview at the end for faster loading." }
               - { name: map_title, label: "Map heading", widget: string, required: false, hint: "e.g. Lahore Smart City Map – Phase 1 & 2 Master Plan" }
               - { name: gallery, label: "Project page: Photos", widget: list, required: false, field: { name: image, label: Photo, widget: image } }

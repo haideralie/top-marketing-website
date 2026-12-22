@@ -28,6 +28,7 @@
       slug: slugify(p.slug || p.name),
       city: p.city || "Other",
       keywords: p.keywords || [], features: p.features || [], plot_sizes: p.plot_sizes || [],
+      tour_url: /^https?:\/\//.test(p.virtual_tour || "") ? p.virtual_tour : "",
       map_image: p.map_image || "", map_title: p.map_title || "",
       gallery: (p.gallery || []).map(g => (typeof g === "string" ? g : g && g.image)).filter(Boolean),
     }));
@@ -176,7 +177,7 @@
           <p class="pp-price">${priceLine(p)}</p>
           <div class="hero-btns">
             <a href="${esc(waMsg)}" target="_blank" rel="noopener" class="btn btn-red">Get Price &amp; Payment Plan</a>
-            <a href="tel:${esc(D.callIntl)}" class="btn btn-white">Call Now</a>
+            <a href="tel:${esc(D.callIntl)}" class="btn btn-white">Call Now</a>${p.tour_url ? `<a href="${esc(p.tour_url)}" target="_blank" rel="noopener" class="btn btn-white">360° Virtual Tour</a>` : ""}
           </div>
         </div>
       </div>
@@ -195,6 +196,7 @@
         ${p.payment_plan ? `<h2 class="pp-sub">Payment Plan</h2><div class="pp-text">${paragraphs(p.payment_plan)}</div>` : ""}
         ${p.keywords.length ? `<div class="chips">${p.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
         ${p.map_image ? (() => { const t = p.map_title || `${p.name} Map`; const prev = p.map_image.replace(/(\.[a-z]+)$/i, "-preview$1"); return `<h2 class="pp-sub">${esc(t)}</h2><a class="pp-map" href="${esc(p.map_image)}" target="_blank" rel="noopener"><img src="${esc(prev)}" onerror="this.onerror=null;this.src='${esc(p.map_image)}'" alt="${esc(t)}" loading="lazy"><span>Tap to open the full-size map</span></a>`; })() : ""}
+        ${p.tour_url ? `<h2 class="pp-sub">Explore ${esc(p.name)} in 360°</h2><a class="pp-tour" href="${esc(p.tour_url)}" target="_blank" rel="noopener"><span class="pp-tour-icon">360°</span><span><strong>Take a virtual tour of ${esc(p.name)}</strong><small>Walk through the society online before your site visit. Opens in a new tab.</small></span><span class="btn btn-red">Open Virtual Tour</span></a>` : ""}
         ${p.gallery.length ? `<h2 class="pp-sub">Gallery</h2><div class="gallery">${p.gallery.map(g => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="${esc(p.name)} payment plan and prices" loading="lazy"></a>`).join("")}</div>` : ""}
 
         <h2 class="pp-sub">Location</h2>
